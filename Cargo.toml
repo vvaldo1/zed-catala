@@ -2,7 +2,7 @@
 name = "zed_catala"
 version = "0.1.1"
 edition = "2021"
-license = "Apache-2.0"
+license = "MIT"
 
 [lib]
 crate-type = ["cdylib"]
