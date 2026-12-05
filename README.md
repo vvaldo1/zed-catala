@@ -53,7 +53,7 @@ you get highlighting but no errors. Add this file to your project's root folder:
 include_dirs = ["."]
 ```
 
-Then reopen your Catala file. (Known issue in catala-lsp: link to issue here.)
+Then reopen your Catala file. (Known issue in catala-lsp: https://github.com/CatalaLang/catala-language-server/issues/312)
 
 ## Optional: formatting
 
