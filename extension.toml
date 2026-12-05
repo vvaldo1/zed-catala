@@ -1,0 +1,29 @@
+id = "catala"
+name = "Catala"
+description = "Catala language support: syntax highlighting plus errors, hover and completion via catala-lsp."
+version = "0.1.1"
+schema_version = 1
+authors = ["Your Name <you@example.com>"]
+repository = "https://github.com/YOUR_USERNAME/zed-catala"
+
+[language_servers.catala-lsp]
+name = "Catala LSP"
+languages = ["Catala (English)", "Catala (French)", "Catala (Polish)"]
+language_ids = { "Catala (English)" = "catala_en", "Catala (French)" = "catala_fr", "Catala (Polish)" = "catala_pl" }
+
+# Replace every REV below with the latest commit hash of the grammar repo.
+# Get it by running:  git ls-remote https://github.com/CatalaLang/tree-sitter-catala HEAD
+[grammars.catala_en]
+repository = "https://github.com/CatalaLang/tree-sitter-catala"
+rev = "98c02eb340bef917e791517a9a16a404c9448783"
+path = "catala_en"
+
+[grammars.catala_fr]
+repository = "https://github.com/CatalaLang/tree-sitter-catala"
+rev = "98c02eb340bef917e791517a9a16a404c9448783"
+path = "catala_fr"
+
+[grammars.catala_pl]
+repository = "https://github.com/CatalaLang/tree-sitter-catala"
+rev = "98c02eb340bef917e791517a9a16a404c9448783"
+path = "catala_pl"

@@ -1,0 +1,11 @@
+name = "Catala (Polish)"
+grammar = "catala_pl"
+path_suffixes = ["catala_pl"]
+line_comments = ["# "]
+tab_size = 2
+brackets = [
+  { start = "(", end = ")", close = true, newline = false },
+  { start = "[", end = "]", close = true, newline = false },
+  { start = "{", end = "}", close = true, newline = true },
+  { start = "\"", end = "\"", close = true, newline = false },
+]
