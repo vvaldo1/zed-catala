@@ -1,35 +1,68 @@
 # Catala for Zed
 
-Adds Catala support to the Zed editor:
+Adds [Catala](https://catala-lang.org) support to the [Zed](https://zed.dev) editor:
 
-- Syntax highlighting for `.catala_en`, `.catala_fr` and `.catala_pl` files, using the
-  official CatalaLang Tree-sitter grammar.
-- Errors, hover tooltips and autocomplete from the official Catala language server, `catala-lsp`.
+- **Syntax highlighting** for `.catala_en`, `.catala_fr` and `.catala_pl` files, using the
+  official [tree-sitter-catala](https://github.com/CatalaLang/tree-sitter-catala) grammar.
+- **Errors, hover tooltips and autocomplete** from the official Catala language server,
+  `catala-lsp`.
 
-## Requirements
+## Recommended setup: Linux, macOS or WSL
 
-- `catala-lsp`, installed with `opam install catala-lsp`.
-- Zed must be able to find it. Either add opam's bin folder to your PATH, or set the path in
-  Zed's settings.json:
+1. Install the language server with opam:
 
-  ```json
-  "lsp": { "catala-lsp": { "binary": { "path": "C:\\path\\to\\catala-lsp.exe" } } }
-  ```
+```sh
+   opam install catala-lsp
+   eval $(opam env)
+```
 
-- Your project folder needs a `clerk.toml` file. Without one, catala-lsp ignores every file
-  and shows no errors. A minimal one is enough:
+2. Install this extension in Zed.
+3. Add a `clerk.toml` to your project folder (see below).
 
-  ```toml
-  [project]
-  include_dirs = ["."]
-  ```
+On Windows, install Catala inside WSL and open your project in Zed with
+**Open Remote → WSL**. That's the setup the Catala docs recommend.
 
-  (Without `clerk.toml`, catala-lsp's default include dir stays the relative `.`. It is then
-  compared with the file's absolute folder, the two never match, and the file is skipped
-  with only a debug-level log line.)
+## Native Windows (works, with a few extra steps)
 
-- Optional: install `catala-format` for code formatting (see the catala-language-server README).
+Catala can run directly on Windows through opam, but Zed may not find it.
+If you see colors but no errors:
+
+1. **Add opam's bin folder to your PATH.** Find it with `where.exe catala-lsp`
+   (after loading `opam env`), then add that folder to your user PATH.
+2. **Add the folder containing `libgmp-10.dll` to your PATH** if catala-lsp fails
+   to start with a missing-DLL error. Find it with `where.exe libgmp-10.dll`.
+3. **Or point Zed straight at catala-lsp** in `settings.json`, using forward slashes:
+
+```json
+   "lsp": {
+     "catala-lsp": {
+       "binary": { "path": "C:/path/to/catala-lsp.exe" }
+     }
+   }
+```
+
+Fully restart Zed after changing PATH.
+
+## Required: a clerk.toml in your project
+
+catala-lsp currently **skips files silently** in folders without a `clerk.toml`:
+you get highlighting but no errors. Add this file to your project's root folder:
+
+```toml
+[project]
+include_dirs = ["."]
+```
+
+Then reopen your Catala file. (Known issue in catala-lsp: link to issue here.)
+
+## Optional: formatting
+
+```sh
+opam install catala-format
+```
 
 ## License
 
-Apache-2.0. Highlight queries adapted from CatalaLang/tree-sitter-catala (Apache-2.0).
+MIT. The highlight queries are adapted from
+[CatalaLang/tree-sitter-catala](https://github.com/CatalaLang/tree-sitter-catala)
+(Apache-2.0).
